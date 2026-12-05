@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fp_decorlights</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="hidden">
+  <div class="panel">
+    <div class="head"><span>Light Colour</span><button id="x" class="x" title="Cancel (Esc)">&times;</button></div>
+    <div class="row preview"><div id="swatch"></div><input id="hex" maxlength="7" spellcheck="false"></div>
+    <div class="lbl">Presets</div>
+    <div id="presets"></div>
+    <div class="lbl">Custom colour</div>
+    <div id="sv"><canvas id="svc" width="300" height="150"></canvas><div id="svdot"></div></div>
+    <input id="hue" type="range" min="0" max="360" step="1">
+    <div class="lbl">Brightness</div>
+    <div class="seg" id="bright"><button data-v="1">Low</button><button data-v="2">Medium</button><button data-v="3">High</button></div>
+    <div class="lbl">Range</div>
+    <div class="seg" id="range"><button data-v="1">Small</button><button data-v="2">Medium</button><button data-v="3">Large</button></div>
+    <div class="actions">
+      <button id="save" class="primary">Save</button>
+      <button id="off" class="ghost">Remove colour</button>
+      <button id="cancel" class="ghost">Cancel</button>
+    </div>
+    <div class="note">Steady light only. Indoors only.</div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

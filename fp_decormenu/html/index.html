@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fp_decormenu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="hidden">
+  <div class="panel">
+    <header>
+      <div class="title">Furniture</div>
+      <input id="search" type="text" placeholder="Search furniture..." autocomplete="off" spellcheck="false">
+      <button id="classic" class="ghost" title="Open the old text list">Classic list</button>
+      <button id="close" class="ghost close" title="Close (Esc)">&times;</button>
+    </header>
+    <div class="body">
+      <nav id="cats"></nav>
+      <main>
+        <div id="crumb"></div>
+        <div id="grid"></div>
+        <div id="empty" class="hidden">Nothing here yet.</div>
+      </main>
+    </div>
+    <footer>Click an item to place it. &nbsp;Star an item to add it to Favorites. &nbsp;Lights marked <span class="badge">Colour</span> can be recoloured: place it, select it, press C.</footer>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
