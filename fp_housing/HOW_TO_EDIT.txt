@@ -1,0 +1,146 @@
+How to edit home shells, furniture, crafting benches, and storage boxes
+=======================================================================
+
+This covers four things that were added together:
+
+  1. Free house shells (K4MB1 Starter Shells, streamed by qbx_interior)
+  2. A bigger furniture list for decorating
+  3. Crafting benches you place in a home
+  4. Storage boxes (stashes) you place in a home
+
+None of these changes existing houses that are already on the map. New
+shells are extra choices for a realtor when they create a property.
+The original 8 GTA interiors are still there.
+
+
+How players use it
+------------------
+Decorating (owner only, same as before):
+
+  1. Enter a home you own.
+  2. Stand at the door inside and press G (Manage).
+  3. Choose Start Decorating.
+  4. Press E to open the furniture list, pick a category, then an item.
+  5. Move and rotate it (T to move, R to rotate, G to snap to the
+     ground, L for world/object, ENTER to confirm, DEL to delete,
+     BACKSPACE to exit, Left Alt for cursor mode).
+
+Crafting benches:
+
+  - In decorating, open the Workshop category and place a bench.
+  - Walk up to it and press E, or hold Left Alt and choose Craft.
+  - Pick a recipe. You need the ingredients in your inventory.
+  - Owner and keyholders can both craft. Visitors cannot.
+
+Storage boxes:
+
+  - In decorating, open Storage Boxes and place a chest, crate,
+    cabinet, wardrobe, or safe.
+  - Walk up to it and press E (or Left Alt) to open its stash.
+  - Each box has its own inventory, and it keeps its items after you
+    leave and come back. Only the owner and keyholders can open it.
+  - Empty the box before you delete it. The server will refuse to
+    remove a box that still has items in it.
+
+The home's original stash marker (the built-in one at the stash
+point) still works and is separate from these boxes.
+
+The Workbench at LS Customs and the gang weapons bench are not
+changed. Home benches do not craft guns.
+
+
+House shells
+------------
+The models are in:
+
+    resources/[fp]/qbx_interior/stream/
+
+They are K4MB1's free Starter Shells, packaged by Qbox as qbx_interior
+(GPL-3.0). Attribution and license:
+
+    resources/[fp]/qbx_interior/ATTRIBUTION.txt
+    resources/[fp]/qbx_interior/LICENSE
+    https://forum.cfx.re/t/free-props-starter-shells-for-housing-scripts/4826922
+    https://github.com/Qbox-project/qbx_interior
+
+There are 16 shells, about 55 MB. The stream folder is the only large
+part. The 8 original GTA apartments and houses are still in the list.
+
+To change a shell's door, clothing, stash, or logout point, edit:
+
+    resources/[qbx]/qbx_properties/config/shared.lua
+
+Each shell has a `label` (shown in the realtor menu) and offsets for
+`firstspawn`, `exit`, `clothing`, `stash`, and `logout`. Offsets are
+relative to the shell origin. Stand at the spot you want, compare it
+to the door, and change the numbers. After saving, Restart the server
+(existing properties keep the points they were created with; only new
+properties pick up new points).
+
+To add another free shell later: put its stream files in a map
+resource, then add an entry under `interiors` in shared.lua using the
+model hash as the key, the same way the K4MB1 shells are written.
+
+
+Furniture list
+--------------
+Edit:
+
+    resources/[qbx]/qbx_properties/config/client.lua
+
+under `furniture`. Categories are Lighting, Couches, Chairs, Tables,
+Beds, Kitchen, Bathroom, Electronics, Decor, Plants, Outdoor, Storage,
+Workshop, and Storage Boxes. Each item is:
+
+    { object = 'prop_name', label = 'Name players see' }
+
+`object` is a GTA prop name. These cost nothing to stream (they are
+already in the game). Set `image = true` only if you have put a
+screenshot at:
+
+    resources/[qbx]/qbx_properties/screenshots/<prop_name>.webp
+
+Workshop and Storage Boxes items also need a matching entry in
+fp_housing/config.lua, or they will just be decorations and will not
+craft or open.
+
+
+Crafting recipes and box sizes
+------------------------------
+Edit:
+
+    resources/[fp]/fp_housing/config.lua
+
+  Config.Benches   models that act as craft stations
+  Config.Boxes     models that act as stashes (slots and maxWeight)
+  Config.Recipes   what you can craft, ingredients, and how long it takes
+                   (duration is milliseconds; 4000 = 4 seconds)
+  Config.InteractDistance   how close you have to stand (metres)
+
+Recipes must use item names that already exist in ox_inventory
+(resources/[ox]/ox_inventory/data/items.lua). After you save, Restart
+fp_housing (or the whole server).
+
+Do not rename a box model that players already placed if you want
+those boxes to keep opening. The stash is tied to the decoration id,
+so changing slots or weight is fine; changing the model name on an
+already-placed box can stop it being recognised.
+
+
+Files
+-----
+  resources/[fp]/qbx_interior/          the free shell models
+  resources/[fp]/fp_housing/            benches and boxes (this resource)
+  resources/[qbx]/qbx_properties/config/shared.lua    shell interiors
+  resources/[qbx]/qbx_properties/config/client.lua    furniture list
+  resources/[qbx]/qbx_properties/client/decorating.lua
+  resources/[qbx]/qbx_properties/client/realtor.lua
+  resources/[qbx]/qbx_properties/client/property.lua
+  resources/[qbx]/qbx_properties/server/property.lua
+
+The Keys phone app exports in server/property.lua (AddKeyholder,
+RemoveKeyholder, GetPlayerProperties, GetKeyholders, GrantOwnership,
+RevokeOwnership) are not removed. HasAccess and GetEnteredProperty
+were added for this resource.
+
+server.cfg starts qbx_interior and fp_housing after ensure [clothing].
